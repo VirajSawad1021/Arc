@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  /* ARC Design Tokens — Sunsama-inspired warm palette */
+  --bg-page: #FAFAF8;
+  --bg-sidebar: #F3F1ED;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8F7F4;
+  --bg-muted: #F0EEE9;
+
+  --text-primary: #1A1917;
+  --text-secondary: #6B6860;
+  --text-muted: #9B9994;
+  --text-inverse: #FFFFFF;
+
+  --border: #E8E5DF;
+  --border-strong: #D4D0C8;
+
+  --accent-primary: #5B4EFF;
+  --accent-primary-light: #EEF0FF;
+  --accent-green: #22C55E;
+  --accent-amber: #F59E0B;
+  --accent-red: #EF4444;
+  --accent-blue: #3B82F6;
+  --accent-purple: #A855F7;
+  --accent-pink: #EC4899;
+  --accent-teal: #14B8A6;
+
+  --agent-study: #6366F1;
+  --agent-exam: #EC4899;
+  --agent-wellness: #22C55E;
+  --agent-opportunity: #F59E0B;
+  --agent-goal: #8B5CF6;
+  --agent-skill: #14B8A6;
+  --agent-grade: #3B82F6;
+  --agent-achievement: #EF4444;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10);
+}
+
+/* ── Dark Mode ──────────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg-page:       #0F0F0E;
+  --bg-sidebar:    #161513;
+  --bg-card:       #1C1B19;
+  --bg-card-hover: #211F1C;
+  --bg-muted:      #252320;
+
+  --text-primary:  #F0EDE8;
+  --text-secondary:#A8A49E;
+  --text-muted:    #6B6860;
+  --text-inverse:  #1A1917;
+
+  --border:        #2A2826;
+  --border-strong: #3A3834;
+
+  --accent-primary:       #7B6FFF;
+  --accent-primary-light: #1E1C3A;
+  --accent-green:  #22C55E;
+  --accent-amber:  #F59E0B;
+  --accent-red:    #EF4444;
+  --accent-blue:   #3B82F6;
+  --accent-purple: #A855F7;
+  --accent-pink:   #EC4899;
+  --accent-teal:   #14B8A6;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.7);
+}
+
+[data-theme="dark"] body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* Dark-mode surface overrides for hardcoded Tailwind colours */
+[data-theme="dark"] .bg-white             { background-color: var(--bg-card) !important; }
+[data-theme="dark"] .bg-\[\#FAFAF8\]      { background-color: var(--bg-page) !important; }
+[data-theme="dark"] .bg-\[\#F3F1ED\]      { background-color: var(--bg-sidebar) !important; }
+[data-theme="dark"] .bg-\[\#F0EEE9\]      { background-color: var(--bg-muted) !important; }
+[data-theme="dark"] .border-\[\#E8E5DF\]  { border-color: var(--border) !important; }
+[data-theme="dark"] .text-\[\#1A1917\]    { color: var(--text-primary) !important; }
+[data-theme="dark"] .text-\[\#6B6860\]    { color: var(--text-secondary) !important; }
+[data-theme="dark"] .text-\[\#9B9994\]    { color: var(--text-muted) !important; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #3A3834; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D4D0C8; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #B5B1A8; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(91, 78, 255, 0.3); }
+  50%       { box-shadow: 0 0 0 6px rgba(91, 78, 255, 0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.3s ease both; }
+.animate-fade-in    { animation: fade-in 0.2s ease both; }
+.animate-pulse-glow { animation: pulse-glow 2s infinite; }
+
+.flip-card { perspective: 1000px; }
+.flip-card-inner {
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+.flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  width: 100%;
+}
+.flip-card-back { transform: rotateY(180deg); position: absolute; top: 0; left: 0; height: 100%; }
+
+.agent-chat-message { animation: fadeInUp 0.25s ease both; }
